@@ -2,32 +2,29 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Organizer;
+use App\Repositories\OrganizerRepositoryInterface;
 use Illuminate\Http\Request;
 
 class OrganizerController extends Controller
 {
-    /**
-     * Display a listing of all organizers.
-     */
+    protected $organizerRepository;
+
+    public function __construct(OrganizerRepositoryInterface $organizerRepository)
+    {
+        $this->organizerRepository = $organizerRepository;
+    }
     public function index()
     {
-        $organizers = Organizer::paginate(10);
+        $organizers = $this->organizerRepository->getAllPaginated(10);
 
         return view('organizers.index', compact('organizers'));
     }
 
-    /**
-     * Show the form for creating a new organizer.
-     */
     public function create()
     {
         return view('organizers.create');
     }
 
-    /**
-     * Store a newly created organizer.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -37,34 +34,28 @@ class OrganizerController extends Controller
             'phone' => 'required|string|max:50',
         ]);
 
-        Organizer::create($validated);
+        $this->organizerRepository->create($validated);
 
         return redirect()->route('organizers.index')
             ->with('success', 'Organizer created successfully!');
     }
 
-    /**
-     * Display a single organizer and their events.
-     */
-    public function show(Organizer $organizer)
+    public function show($id)
     {
-        $organizer->loadMissing('events');
+        $organizer = $this->organizerRepository->find($id);
         return view('organizers.show', compact('organizer'));
     }
 
-    /**
-     * Show the form for editing an organizer.
-     */
-    public function edit(Organizer $organizer)
+    public function edit($id)
     {
+        $organizer = $this->organizerRepository->find($id);
         return view('organizers.edit', compact('organizer'));
     }
 
-    /**
-     * Update an organizer.
-     */
-    public function update(Request $request, Organizer $organizer)
+    public function update(Request $request, $id)
     {
+        $organizer = $this->organizerRepository->find($id);
+
         $validated = $request->validate([
             'first_name' => 'required|string|max:255',
             'last_name'  => 'required|string|max:255',
@@ -72,17 +63,14 @@ class OrganizerController extends Controller
             'phone' => 'required|string|max:50',
         ]);
 
-        $organizer->update($validated);
+        $this->organizerRepository->update($id, $validated);
 
         return redirect()->route('organizers.index');
     }
 
-    /**
-     * Delete an organizer.
-     */
-    public function destroy(Organizer $organizer)
+    public function destroy($id)
     {
-        $organizer->delete();
+        $this->organizerRepository->delete($id);
 
         return redirect()->route('organizers.index')
             ->with('success', 'Organizer deleted successfully!');
