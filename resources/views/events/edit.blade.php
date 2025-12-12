@@ -9,6 +9,6 @@
 
         @include('events._form')
 
-        <button type="submit" class="btn btn-primary">Update</button>
+        <button type="submit">Update</button>
     </form>
 @endsection

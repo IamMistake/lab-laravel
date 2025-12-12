@@ -1,22 +1,22 @@
-<div class="mb-3">
-    <label>Name and Surname</label>
-    <input type="text" name="first_name"
+<div>
+    <label>Name and Surname</label><br>
+    <input type="text" name="first_name" placeholder="First Name"
            value="{{ old('first_name', $organizer->first_name ?? '') }}">
-    <input type="text" name="last_name"
+    <input type="text" name="last_name" placeholder="Last Name"
            value="{{ old('last_name', $organizer->last_name ?? '') }}">
-    @error('first_name') <small class="text-danger">{{ $message }}</small> @enderror
+    @error('first_name') <small style="color: red;">{{ $message }}</small> @enderror
 </div>
 
-<div class="mb-3">
-    <label>Email</label>
-    <input type="email" name="email" class="form-control"
+<div>
+    <label>Email</label><br>
+    <input type="email" name="email"
            value="{{ old('email', $organizer->email ?? '') }}">
-    @error('email') <small class="text-danger">{{ $message }}</small> @enderror
+    @error('email') <small style="color: red;">{{ $message }}</small> @enderror
 </div>
 
-<div class="mb-3">
-    <label>Phone Number</label>
-    <input type="text" name="phone" class="form-control"
+<div>
+    <label>Phone Number</label><br>
+    <input type="text" name="phone"
            value="{{ old('phone', $organizer->phone ?? '') }}">
-    @error('phone') <small class="text-danger">{{ $message }}</small> @enderror
+    @error('phone') <small style="color: red;">{{ $message }}</small> @enderror
 </div>

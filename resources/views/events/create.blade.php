@@ -7,6 +7,6 @@
         @csrf
         @include('events._form')
 
-        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="submit">Save</button>
     </form>
 @endsection
